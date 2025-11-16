@@ -31,9 +31,52 @@ export default function Sidebar() {
   ];
 
   return (
-    <aside className="fixed left-0 top-0 h-screen w-20 bg-slate-900 flex flex-col items-center justify-center z-50">
-      {/* Menu Items - Centered */}
-      <nav className="flex flex-col gap-4">
+    <aside className="fixed left-0 top-0 h-screen w-20 bg-slate-900 flex flex-col items-center py-8 gap-8 z-50">
+      {/* Abstract Logo */}
+      <div className="relative w-12 h-12 flex items-center justify-center group cursor-pointer">
+        {/* Outer ring */}
+        <div className="absolute inset-0 rounded-full border-2 border-white/20 group-hover:border-white/40 transition-all duration-300" />
+        
+        {/* Inner abstract shape - brain wave pattern */}
+        <svg 
+          viewBox="0 0 40 40" 
+          className="w-8 h-8 text-white"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          {/* Abstract wave/brain pattern */}
+          <path
+            d="M8 20 Q 12 12, 16 20 T 24 20 Q 28 28, 32 20"
+            stroke="currentColor"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="group-hover:stroke-primary-400 transition-colors duration-300"
+          />
+          <path
+            d="M8 26 Q 12 18, 16 26 T 24 26 Q 28 34, 32 26"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            opacity="0.6"
+            className="group-hover:stroke-primary-300 transition-colors duration-300"
+          />
+          <circle
+            cx="20"
+            cy="20"
+            r="2"
+            fill="currentColor"
+            className="group-hover:fill-primary-400 transition-colors duration-300"
+          />
+        </svg>
+        
+        {/* Glow effect on hover */}
+        <div className="absolute inset-0 rounded-full bg-white/0 group-hover:bg-white/5 transition-all duration-300" />
+      </div>
+
+      {/* Menu Items */}
+      <nav className="flex-1 flex flex-col gap-4 justify-center">
         {menuItems.map((item) => {
           const Icon = item.icon;
           return (
@@ -66,6 +109,11 @@ export default function Sidebar() {
           );
         })}
       </nav>
+
+      {/* User Avatar */}
+      <div className="w-12 h-12 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-semibold shadow-lg cursor-pointer hover:scale-110 transition-transform">
+        A
+      </div>
     </aside>
   );
 }
