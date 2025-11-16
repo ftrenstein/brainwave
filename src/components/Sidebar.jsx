@@ -31,14 +31,9 @@ export default function Sidebar() {
   ];
 
   return (
-    <aside className="fixed left-0 top-0 h-screen w-20 bg-slate-900 flex flex-col items-center py-8 gap-8 z-50">
-      {/* Logo */}
-      <div className="w-12 h-12 bg-gradient-to-br from-primary-500 to-primary-700 rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-lg">
-        B
-      </div>
-
-      {/* Menu Items */}
-      <nav className="flex-1 flex flex-col gap-4">
+    <aside className="fixed left-0 top-0 h-screen w-20 bg-slate-900 flex flex-col items-center justify-center z-50">
+      {/* Menu Items - Centered */}
+      <nav className="flex flex-col gap-4">
         {menuItems.map((item) => {
           const Icon = item.icon;
           return (
@@ -71,11 +66,6 @@ export default function Sidebar() {
           );
         })}
       </nav>
-
-      {/* User Avatar */}
-      <div className="w-12 h-12 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-white font-semibold shadow-lg cursor-pointer hover:scale-110 transition-transform">
-        A
-      </div>
     </aside>
   );
 }
